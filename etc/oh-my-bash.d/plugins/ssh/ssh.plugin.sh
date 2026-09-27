@@ -110,6 +110,27 @@ function _omb_plugin_ssh_known_hosts {
     awk '{ print $1 }' ${ssh_known_hosts} | sort -u
 }
 
+function _omb_plugin_ssh_authorize {
+    [ $# -lt 1 ] && return 1
+
+    host=$1
+    force=$2
+    ssh_authorized_keys=${OSH_HOME:-$HOME}/.ssh/authorized_keys
+
+    if [[ -n $force ]]; then
+        if [[ $force != "-f" ]] && [[ $force != "--force" ]]; then
+            return 1
+        fi
+    fi
+
+    if [[ -z $force ]]; then
+        exists=$(ssh $host test -e .ssh/authorized_keys)
+        [[ $exists -eq 0 ]] && return 0
+    fi
+
+    rsync --progress $ssh_authorized_keys $host:.ssh/authorized_keys
+}
+
 alias ssh-kill='_omb_plugin_ssh_kill'
 alias ssh-list='_omb_plugin_ssh_list'
 alias ssh-run='_omb_plugin_ssh_run'
@@ -120,6 +141,7 @@ alias mosh-screen='_omb_plugin_mosh_screen'
 alias ssh-tmux='_omb_plugin_ssh_tmux'
 alias mosh-tmux='_omb_plugin_mosh_tmux'
 alias ssh-known-hosts='_omb_plugin_ssh_known_hosts'
+alias ssh-authorize='_omb_plugin_ssh_authorize'
 
 if [[ -f ${OSH}/completions/ssh.completion.sh ]]; then
     source ${OSH}/completions/ssh.completion.sh
