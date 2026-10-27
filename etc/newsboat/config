@@ -1,5 +1,6 @@
 browser     sensible-browser
 auto-reload yes
+keep-articles-days 7
 
 color   background          default default
 color   listnormal          default default
