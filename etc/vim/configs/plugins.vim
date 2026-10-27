@@ -51,6 +51,8 @@ Plugin 'tpope/vim-projectionist'
 Plugin 'rhysd/devdocs.vim'
 " go-lang
 Plugin 'fatih/vim-go'
+" ansible
+Plugin 'pearofducks/ansible-vim'
 
 call vundle#end()
 
