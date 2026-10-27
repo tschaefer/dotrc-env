@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 readonly ME=${0##*/}
 readonly LOGDIR="/var/log/update-packages"
@@ -166,7 +166,9 @@ update_system() {
             sudo emerge --verbose --update --newuse --deep @world
             ;;
         freebsd)
-            sudo freebsd-update fetch install
+            if sudo freebsd-update showconfig >/dev/null 2>&1; then
+                sudo freebsd-update fetch install
+            fi
             sudo pkg update
             sudo pkg upgrade --yes
             ;;
