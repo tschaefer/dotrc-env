@@ -5,7 +5,7 @@ if _omb_util_binary_exists hcloud; then
     alias hcloud="hcloud --no-experimental-warnings"
 fi
 
-OMB_PLUGIN_CLOUD_KUBECTL_CONFIG=${OMB_PLUGIN_CLOUD_KUBECTL_CONFIG:-"$OSH_HOME/.kubeconfig"}
+OMB_PLUGIN_CLOUD_KUBECTL_CONFIG=${OMB_PLUGIN_CLOUD_KUBECTL_CONFIG:-"$OSH_HOME/.kube/config"}
 
 if _omb_util_binary_exists kubectl; then
     export KUBECONFIG=$OMB_PLUGIN_CLOUD_KUBECTL_CONFIG
@@ -21,6 +21,10 @@ if _omb_util_binary_exists kubectl; then
 
             command kubecolor "$@" | batcat --plain --language=diff
         }
+    fi
+
+    if [[ -d ${OSH_HOME}/.krew ]]; then
+        export PATH=${OSH_HOME}/.krew/bin:${PATH}
     fi
 fi
 
@@ -38,11 +42,6 @@ fi
 
 if _omb_util_binary_exists arkade; then
     source <(arkade completion bash)
-fi
-
-if _omb_util_binary_exists argocd; then
-    source <(argocd completion bash)
-    alias argocd="argocd --grpc-web"
 fi
 
 OMB_PLUGIN_CLOUD_FAAS_CLI_GATEWAY=${OMB_PLUGIN_CLOUD_FAAS_CLI_GATEWAY:-"https://f.i.coresec.zone"}
