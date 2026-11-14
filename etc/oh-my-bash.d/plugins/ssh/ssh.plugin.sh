@@ -142,8 +142,10 @@ alias ssh-tmux='_omb_plugin_ssh_tmux'
 alias mosh-tmux='_omb_plugin_mosh_tmux'
 alias ssh-known-hosts='_omb_plugin_ssh_known_hosts'
 alias ssh-authorize='_omb_plugin_ssh_authorize'
+alias ssh-with-gpg='ssh -R /run/user/1000/gnupg/S.gpg-agent:/run/user/1000/gnupg/S.gpg-agent.extra'
+alias sshrc-with-gpg='sshrc -R /run/user/1000/gnupg/S.gpg-agent:/run/user/1000/gnupg/S.gpg-agent.extra'
 
 if [[ -f ${OSH}/completions/ssh.completion.sh ]]; then
     source ${OSH}/completions/ssh.completion.sh
-    complete -o default -o nospace -F _omb_completion_ssh ssh-run ssh-screen ssh-tmux mosh mosh-screen mosh-tmux
+    complete -o default -o nospace -F _omb_completion_ssh ssh-loose ssh-run ssh-screen ssh-tmux mosh mosh-screen mosh-tmux sshrc-with-gpg
 fi
