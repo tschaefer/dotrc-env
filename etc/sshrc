@@ -183,8 +183,8 @@ if [[ ${ENV_OS} == "Linux" ]]; then
     alias ipl='ip --color link show'
 fi
 
-if [[ $(type -P -- screen) ]] && [[ -e ${ENV_HOME}/screenrc ]]; then
-    alias screen="screen -c ${ENV_HOME}/screenrc"
+if [[ $(type -P -- screen) ]] && [[ -e ${ENV_HOME}/.screenrc ]]; then
+    alias screen="screen -c ${ENV_HOME}/.screenrc"
 fi
 
 function _env_aliases_ps {
