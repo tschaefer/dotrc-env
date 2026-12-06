@@ -1,6 +1,6 @@
 "" environment
 set nocompatible
-set runtimepath=${HOME}/.vim,$VIMRUNTIME
+set runtimepath=${HOME}/.vim,$VIMRUNTIME,${HOME}/.vim/after
 filetype plugin indent on
 
 runtime! configs/basic.vim
